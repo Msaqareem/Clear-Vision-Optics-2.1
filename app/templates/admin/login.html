@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - Clear Vision Optics</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-gray-900 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white border-4 border-black p-8 w-full max-w-md">
+        <div class="text-center mb-8">
+            <div class="text-4xl mb-2">🔒</div>
+            <h1 class="text-2xl font-black uppercase">Admin Login</h1>
+            <p class="text-gray-500 text-sm">Clear Vision Optics</p>
+        </div>
+        
+        <form method="POST" class="space-y-4">
+            <div>
+                <label class="block font-bold uppercase text-sm mb-1">Username</label>
+                <input type="text" name="username" required autofocus class="w-full border-2 border-black px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-400">
+            </div>
+            <div>
+                <label class="block font-bold uppercase text-sm mb-1">Password</label>
+                <input type="password" name="password" required class="w-full border-2 border-black px-4 py-3 focus:outline-none focus:ring-2 focus:ring-gray-400">
+            </div>
+            <div>
+                <label class="flex items-center gap-2 text-sm">
+                    <input type="checkbox" name="remember" class="w-4 h-4">
+                    <span>Remember me</span>
+                </label>
+            </div>
+            <button type="submit" class="w-full bg-black text-white py-3 font-bold uppercase hover:bg-gray-800 transition">
+                Login
+            </button>
+        </form>
+        
+        <div class="text-center mt-6">
+            <a href="{{ url_for('main.index') }}" class="text-gray-500 text-sm hover:text-black">← Back to Website</a>
+        </div>
+    </div>
+</body>
+</html>

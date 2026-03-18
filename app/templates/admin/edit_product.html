@@ -1,0 +1,138 @@
+{% extends "base.html" %}
+
+{% block title %}{% if product %}Edit {{ product.name }}{% else %}Add Product{% endif %} - Clear Vision Optics{% endblock %}
+
+{% block content %}
+<div class="py-8 md:py-12">
+    <div class="container mx-auto px-4 max-w-4xl">
+        
+        <!-- Header -->
+        <div class="flex items-center gap-4 mb-8 pb-4 border-b-2 border-black">
+            <a href="{{ url_for('admin.products') }}" class="text-gray-500 hover:text-black">← Back</a>
+            <h1 class="text-2xl md:text-3xl font-black uppercase">{% if product %}Edit Product{% else %}Add New Product{% endif %}</h1>
+        </div>
+
+        <form method="POST" enctype="multipart/form-data" class="space-y-6">
+            
+            <!-- Current Image (Edit only) -->
+            {% if product and product.image_filename %}
+            <div class="border-2 border-black p-4">
+                <h3 class="font-bold uppercase text-sm mb-3">Current Image</h3>
+                <img src="{{ url_for('static', filename='uploads/products/' + product.image_filename) }}" class="h-40 object-cover border border-gray-300">
+            </div>
+            {% endif %}
+
+            <!-- Basic Info -->
+            <div class="border-2 border-black p-4 md:p-6 space-y-4">
+                <h3 class="font-bold uppercase text-sm border-b-2 border-gray-200 pb-2">Basic Information</h3>
+                
+                <div>
+                    <label class="block font-bold text-sm mb-1">Product Name *</label>
+                    <input type="text" name="name" value="{{ product.name if product else '' }}" required class="w-full border-2 border-black px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400">
+                </div>
+                
+                <div>
+                    <label class="block font-bold text-sm mb-1">Description</label>
+                    <textarea name="description" rows="3" class="w-full border-2 border-black px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400">{{ product.description if product else '' }}</textarea>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-sm mb-1">Price (KES) *</label>
+                        <input type="number" name="price" step="0.01" value="{{ product.price if product else '' }}" required class="w-full border-2 border-black px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-sm mb-1">Stock *</label>
+                        <input type="number" name="stock" value="{{ product.stock if product else '10' }}" required class="w-full border-2 border-black px-3 py-2 focus:outline-none focus:ring-2 focus:ring-gray-400">
+                    </div>
+                </div>
+                
+                {% if product %}
+                <label class="flex items-center gap-2">
+                    <input type="checkbox" name="is_active" value="1" {% if product.is_active %}checked{% endif %} class="w-4 h-4">
+                    <span class="font-bold text-sm">Active (visible to customers)</span>
+                </label>
+                {% endif %}
+            </div>
+
+            <!-- Specifications -->
+            <div class="border-2 border-black p-4 md:p-6 space-y-4">
+                <h3 class="font-bold uppercase text-sm border-b-2 border-gray-200 pb-2">Specifications</h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- <div>
+                        <label class="block font-bold text-sm mb-1">Category</label>
+                        <select name="category" class="w-full border-2 border-black px-3 py-2">
+                            <option value="frames" {% if product and product.category == 'frames' %}selected{% endif %}>Prescription Frames</option>
+                            <option value="sunglasses" {% if product and product.category == 'sunglasses' %}selected{% endif %}>Sunglasses</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-sm mb-1">Style</label>
+                        <select name="style" class="w-full border-2 border-black px-3 py-2">
+                            <option value="full-rim" {% if product and product.style == 'full-rim' %}selected{% endif %}>Full Rim</option>
+                            <option value="half-rim" {% if product and product.style == 'half-rim' %}selected{% endif %}>Half Rim</option>
+                            <option value="rimless" {% if product and product.style == 'rimless' %}selected{% endif %}>Rimless</option>
+                        </select>
+                    </div> -->
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-bold text-sm mb-1">Color</label>
+                        <input type="text" name="color" value="{{ product.color if product else '' }}" class="w-full border-2 border-black px-3 py-2">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-sm mb-1">Size</label>
+                        <select name="size" class="w-full border-2 border-black px-3 py-2">
+                            <option value="small" {% if product and product.size == 'small' %}selected{% endif %}>Small</option>
+                            <option value="medium" {% if product and product.size == 'medium' %}selected{% else %}selected{% endif %}>Medium</option>
+                            <option value="large" {% if product and product.size == 'large' %}selected{% endif %}>Large</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div>
+                    <label class="block font-bold text-sm mb-1">Material</label>
+                    <select name="material" class="w-full border-2 border-black px-3 py-2">
+                        <option value="plastic" {% if product and product.material == 'plastic' %}selected{% endif %}>Plastic</option>
+                        <option value="metal" {% if product and product.material == 'metal' %}selected{% endif %}>Metal</option>
+                        <option value="acetate" {% if product and product.material == 'acetate' %}selected{% endif %}>Acetate</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="border-2 border-black p-4 md:p-6">
+                <h3 class="font-bold uppercase text-sm border-b-2 border-gray-200 pb-2 mb-3">{% if product %}Change Image{% else %}Product Image{% endif %}</h3>
+                <input type="file" name="image" accept="image/*" {% if not product %}required{% endif %} class="w-full border-2 border-dashed border-gray-300 p-4">
+            </div>
+
+            <!-- Lens Selection -->
+            <div class="border-2 border-black p-4 md:p-6">
+                <h3 class="font-bold uppercase text-sm border-b-2 border-gray-200 pb-2 mb-3">Compatible Lenses *</h3>
+                <p class="text-gray-500 text-sm mb-3">Select which lenses can be fitted to this frame:</p>
+                
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+                    {% for lens in lenses %}
+                    <label class="flex items-center gap-2 p-3 border-2 border-gray-200 cursor-pointer hover:border-black transition bg-white">
+                        <input type="checkbox" name="lenses" value="{{ lens.id }}" 
+                               {% if not product or lens in product.compatible_lenses %}checked{% endif %} 
+                               class="w-4 h-4 accent-black">
+                        <span class="text-sm">{{ lens.name }}</span>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Submit -->
+            <div class="flex gap-4 pt-4 border-t-2 border-black">
+                <button type="submit" class="bg-black text-white px-8 py-3 font-bold uppercase hover:bg-gray-800 transition">
+                    {% if product %}Update Product{% else %}Add Product{% endif %}
+                </button>
+                <a href="{{ url_for('admin.products') }}" class="border-2 border-black px-8 py-3 font-bold uppercase hover:bg-black hover:text-white transition">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

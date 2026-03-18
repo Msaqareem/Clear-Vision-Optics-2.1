@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000000">
+    <title>{% block title %}Clear Vision Optics{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script>
+        
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#000000',
+                        accent: '#dc2626',
+                        gray: {
+                            50: '#f5f5f5',
+                            100: '#e5e5e5',
+                            800: '#333333',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        html { scroll-behavior: smooth; }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-slide-in { animation: slideIn 0.6s ease forwards; }
+    </style>
+</head>
+<!-- WhatsApp Floating Button -->
+<a href="https://wa.me/254725884252?text=Hello%20I%20need%20optical%20services"
+   class="whatsapp-float"
+   target="_blank">
+
+    <i class="fab fa-whatsapp"></i>
+
+</a>
+
+
+<style>
+
+.whatsapp-float {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25D366;
+    color: white;
+    font-size: 30px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    z-index: 9999;
+    box-shadow: 0 0 15px rgba(37,211,102,0.8);
+    animation: pulse 1.5s infinite;
+    transition: 0.3s;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px rgba(37,211,102,1);
+}
+
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.7); }
+    70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+    100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+
+</style>
+</style>
+<body class="font-sans text-gray-900 pt-0">
+    
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 right-0 bg-white border-b-4 border-black z-50 h-12 md:h-20 flex items-center shadow-md">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <a href="{{ url_for('main.index') }}" class="flex items-center gap-2 no-underline text-black hover:opacity-80 transition">
+                <span class="text-xl md:text-2xl">👁️</span>
+                <div>
+                    <div class="text-base md:text-xl font-black tracking-tight leading-none uppercase">Clear Vision</div>
+                    <div class="text-xs font-black tracking-widest text-red-600 uppercase">Optics</div>
+                </div>
+            </a>
+            
+            <!-- Desktop Nav -->
+            <div class="hidden md:flex gap-1">
+                <a href="{{ url_for('main.index') }}" class="font-black text-sm uppercase tracking-wide hover:text-red-600 transition px-4 py-2 border-2 border-transparent hover:border-black">Home</a>
+                <a href="{{ url_for('main.about') }}" class="font-black text-sm uppercase tracking-wide hover:text-red-600 transition px-4 py-2 border-2 border-transparent hover:border-black">About</a>
+                <a href="{{ url_for('main.products') }}" class="font-black text-sm uppercase tracking-wide hover:text-red-600 transition px-4 py-2 border-2 border-transparent hover:border-black">Shop</a>
+                <a href="{{ url_for('main.lenses_info') }}" class="font-black text-sm uppercase tracking-wide hover:text-red-600 transition px-4 py-2 border-2 border-transparent hover:border-black">Lenses</a>
+                {% if current_user.is_authenticated %}
+                <a href="{{ url_for('admin.dashboard') }}" class="bg-black text-white px-4 py-2 font-black text-sm uppercase border-2 border-black hover:bg-red-600 transition ml-2">Admin</a>
+                {% endif %}
+            </div>
+            
+            <!-- Mobile Menu Button -->
+            <button onclick="toggleMenu()" class="md:hidden border-4 border-black p-1 text-lg bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] active:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] transition">☰</button>
+        </div>
+    </nav>
+    
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden fixed top-12 left-0 right-0 bg-white border-b-4 border-black z-40 md:hidden shadow-lg">
+        <div class="flex flex-col p-4">
+            <a href="{{ url_for('main.index') }}" class="py-3 font-black uppercase border-b-2 border-gray-200 hover:bg-gray-100 hover:pl-2 transition">Home</a>
+            <a href="{{ url_for('main.about') }}" class="py-3 font-black uppercase border-b-2 border-gray-200 hover:bg-gray-100 hover:pl-2 transition">About</a>
+            <a href="{{ url_for('main.products') }}" class="py-3 font-black uppercase border-b-2 border-gray-200 hover:bg-gray-100 hover:pl-2 transition">Shop</a>
+            <a href="{{ url_for('main.lenses_info') }}" class="py-3 font-black uppercase border-b-2 border-gray-200 hover:bg-gray-100 hover:pl-2 transition">Lenses</a>
+            {% if current_user.is_authenticated %}
+            <a href="{{ url_for('admin.dashboard') }}" class="py-3 font-black uppercase text-red-600 hover:bg-gray-100 hover:pl-2 transition">Admin</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Flash Messages -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="fixed top-16 right-4 z-50 space-y-2 max-w-xs">
+                {% for category, message in messages %}
+                    <div class="bg-white border-4 border-black p-4 font-black shadow-[6px_6px_0px_0px_rgba(0,0,0,0.2)] animate-slide-in text-sm uppercase
+                        {% if category == 'success' %}border-green-600 text-green-700{% endif %}
+                        {% if category == 'error' %}border-red-600 text-red-700{% endif %}
+                        {% if category == 'info' %}border-blue-600 text-blue-700{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-12 border-t-4 border-red-600">
+
+    <div class="container mx-auto px-4">
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+
+            <!-- Logo -->
+            <div class="text-center md:text-left">
+
+                <div class="flex items-center justify-center md:justify-start gap-2 mb-4">
+
+                    <span class="text-3xl">👁️</span>
+
+                    <div>
+                        <div class="font-black uppercase text-lg">
+                            Clear Vision
+                        </div>
+                        <div class="text-red-500 text-xs font-bold uppercase">
+                            Optics
+                        </div>
+                    </div>
+
+                </div>
+
+                <p class="text-gray-400 text-sm">
+                    Professional eye care and quality eyewear in Kehancha Town since 2018.
+                </p>
+
+            </div>
+
+
+            <!-- Links -->
+            <div class="text-center">
+
+                <div class="font-black uppercase mb-4 text-sm">
+                    Quick Links
+                </div>
+
+                <div class="space-y-2 text-sm">
+
+                    <a href="{{ url_for('main.index') }}"
+                       class="block hover:text-red-500 transition uppercase font-bold">
+                        Home
+                    </a>
+
+                    <a href="{{ url_for('main.about') }}"
+                       class="block hover:text-red-500 transition uppercase font-bold">
+                        About
+                    </a>
+
+                    <a href="{{ url_for('main.products') }}"
+                       class="block hover:text-red-500 transition uppercase font-bold">
+                        Shop
+                    </a>
+
+                    <a href="{{ url_for('main.lenses_info') }}"
+                       class="block hover:text-red-500 transition uppercase font-bold">
+                        Lenses
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Contact -->
+            <div class="text-center md:text-right">
+
+                <div class="font-black uppercase mb-4 text-sm">
+                    Contact
+                </div>
+
+                <p class="text-gray-400 text-sm mb-2">
+                    📞 +254 704 084 499
+                </p>
+
+                <p class="text-gray-400 text-sm mb-2">
+                    📞 +254 725 884 252
+                </p>
+
+                <p class="text-gray-400 text-sm mb-4">
+                    📍 Next to KCB Bank, Kehancha
+                </p>
+
+
+                <!-- SOCIAL ICONS -->
+
+                <div class="flex justify-center md:justify-end gap-4 text-2xl">
+
+                    <a href="https://www.facebook.com/share/1DdEHjmcvk/"
+                       target="_blank"
+                       class="hover:text-blue-500 transition transform hover:scale-125">
+
+                        <i class="fab fa-facebook"></i>
+
+                    </a>
+
+
+                    <a href="https://www.tiktok.com/@clear.vision.opti8"
+                       target="_blank"
+                       class="hover:text-pink-500 transition transform hover:scale-125">
+
+                        <i class="fab fa-tiktok"></i>
+
+                    </a>
+
+
+                    <a href="https://wa.me/254725884252"
+                       target="_blank"
+                       class="hover:text-green-500 transition transform hover:scale-125">
+
+                        <i class="fab fa-whatsapp"></i>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="border-t-2 border-gray-800 pt-8 text-center">
+
+            <p class="text-xs font-bold uppercase text-gray-500">
+                © 2024 Clear Vision Optics. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('hidden');
+        }
+        
+        setTimeout(() => {
+            document.querySelectorAll('.animate-slide-in').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transition = 'opacity 0.5s';
+                setTimeout(() => el.remove(), 500);
+            });
+        }, 4000);
+    </script>
+    {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Payment Instructions - Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+<section class="py-8 md:py-12">
+    <div class="container mx-auto px-4 max-w-2xl">
+        
+        <div class="border-2 border-black p-6 md:p-8 text-center">
+            <h1 class="text-2xl md:text-3xl font-black uppercase mb-6">Complete Your Payment</h1>
+            
+            <!-- Order Summary -->
+            <div class="bg-gray-50 border-2 border-black p-4 mb-6 text-left">
+                <h3 class="font-bold uppercase text-sm mb-3 pb-2 border-b-2 border-black">Order Summary</h3>
+                <div class="flex justify-between mb-2 text-sm">
+                    <span>Order #</span>
+                    <span class="font-bold">{{ order.id }}</span>
+                </div>
+                <div class="flex justify-between mb-2 text-sm">
+                    <span>Product</span>
+                    <span class="font-bold">{{ order.product.name }}</span>
+                </div>
+                {% if order.lens %}
+                <div class="flex justify-between mb-2 text-sm">
+                    <span>Lens</span>
+                    <span class="font-bold">{{ order.lens.name }}</span>
+                </div>
+                {% endif %}
+                <div class="flex justify-between pt-4 border-t-2 border-black text-lg font-black">
+                    <span>Total Amount</span>
+                    <span>KES {{ "%.0f"|format(order.total_price) }}</span>
+                </div>
+            </div>
+
+            <!-- Payment Instructions -->
+            <div class="space-y-6 mb-8">
+                <div class="border-2 border-black p-4 bg-yellow-50">
+                    <h2 class="font-bold uppercase text-lg mb-4">📱 M-Pesa Payment Steps</h2>
+                    
+                    <div class="text-left space-y-3 text-sm">
+                        <div class="flex gap-3">
+                            <span class="font-bold">1.</span>
+                            <span>Go to <strong>M-Pesa</strong> on your phone</span>
+                        </div>
+                        <div class="flex gap-3">
+                            <span class="font-bold">2.</span>
+                            <span>Select <strong>Lipa na M-Pesa</strong></span>
+                        </div>
+                        <div class="flex gap-3">
+                            <span class="font-bold">3.</span>
+                            <span>Select <strong>Buy Goods and Services</strong></span>
+                        </div>
+                        <div class="flex gap-3">
+                            <span class="font-bold">4.</span>
+                            <span>Enter Till Number: <strong class="text-xl">{{ till_number }}</strong></span>
+                        </div>
+                        <div class="flex gap-3">
+                            <span class="font-bold">5.</span>
+                            <span>Enter Amount: <strong>KES {{ "%.0f"|format(order.total_price) }}</strong></span>
+                        </div>
+                        <div class="flex gap-3">
+                            <span class="font-bold">6.</span>
+                            <span>Enter your M-Pesa PIN and confirm</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="border-2 border-black p-4 bg-blue-50">
+                    <h2 class="font-bold uppercase text-lg mb-4">📞 Confirm via WhatsApp</h2>
+                    <p class="text-sm mb-4">After payment, click the button below to notify us on WhatsApp:</p>
+                    
+                    <a href="{{ whatsapp_link }}" target="_blank" class="inline-block bg-green-600 text-white px-6 py-3 font-bold uppercase border-2 border-black hover:bg-green-700 transition">
+                        Notify via WhatsApp
+                    </a>
+                    
+                    <p class="text-xs text-gray-600 mt-3">
+                        Or message us at: <strong>+{{ whatsapp_number }}</strong>
+                    </p>
+                </div>
+            </div>
+
+            <!-- I Have Paid Button -->
+            <form method="POST" action="{{ url_for('main.confirm_payment', order_id=order.id) }}" class="mb-6">
+                <button type="submit" class="w-full bg-black text-white py-4 font-bold uppercase text-lg hover:bg-gray-800 transition border-2 border-black">
+                    ✅ I Have Completed the Payment
+                </button>
+            </form>
+
+            <div class="text-xs text-gray-500 space-y-1">
+                <p>📍 Pickup: Clear Vision Optics, Next to KCB Bank, Kehancha Town</p>
+                <p>📞 Call us: +254 704 084 499 / +254 725 884 252</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

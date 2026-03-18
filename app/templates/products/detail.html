@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block title %}{{ product.name }} - Clear Vision Optics{% endblock %}
+
+{% block content %}
+<!-- Breadcrumb -->
+<section class="bg-gray-100 border-b-4 border-black py-4">
+    <div class="container mx-auto px-4">
+        <div class="flex items-center gap-2 text-sm font-bold uppercase">
+            <a href="{{ url_for('main.index') }}" class="hover:text-red-600 transition">Home</a>
+            <span>/</span>
+            <a href="{{ url_for('main.products') }}" class="hover:text-red-600 transition">Shop</a>
+            <span>/</span>
+            <span class="text-gray-500 truncate">{{ product.name }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="py-8 md:py-12 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12">
+            
+            <!-- Image Section -->
+            <div class="relative">
+                <div class="border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] bg-gray-100 aspect-square overflow-hidden">
+                    {% if product.image_filename %}
+                    <img src="{{ url_for('static', filename='uploads/products/' + product.image_filename) }}" alt="{{ product.name }}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                    {% else %}
+                    <div class="w-full h-full flex items-center justify-center bg-gray-200">
+                        <span class="text-6xl">👓</span>
+                    </div>
+                    {% endif %}
+                </div>
+                <div class="absolute -bottom-4 -right-4 bg-yellow-400 border-4 border-black p-3 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="font-black text-2xl">KES {{ "%.0f"|format(product.price) }}</div>
+                    <div class="text-xs font-bold uppercase">Frame Only</div>
+                </div>
+            </div>
+
+            <!-- Info Section -->
+            <div>
+                <div class="mb-6">
+                    <span class="inline-block bg-red-600 text-white px-3 py-1 text-xs font-black uppercase tracking-wider mb-3 border-2 border-black">{{ product.style|title }}</span>
+                    <h1 class="text-3xl md:text-4xl font-black uppercase mb-2 leading-tight">{{ product.name }}</h1>
+                    <p class="text-gray-600 font-medium text-lg">{{ product.color }} • {{ product.material|title }} Frame</p>
+                </div>
+
+                <!-- Specs Box -->
+                <div class="border-4 border-black p-6 mb-6 shadow-[6px_6px_0px_0px_rgba(0,0,0,0.1)] bg-gray-50">
+                    <h3 class="font-black uppercase text-lg mb-4 border-b-2 border-black pb-2">Frame Specifications</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="border-2 border-gray-300 p-3 bg-white">
+                            <div class="text-xs font-bold uppercase text-gray-500 mb-1">Material</div>
+                            <div class="font-black">{{ product.material|title }}</div>
+                        </div>
+                        <div class="border-2 border-gray-300 p-3 bg-white">
+                            <div class="text-xs font-bold uppercase text-gray-500 mb-1">Size</div>
+                            <div class="font-black">{{ product.size|title }}</div>
+                        </div>
+                        <div class="border-2 border-gray-300 p-3 bg-white">
+                            <div class="text-xs font-bold uppercase text-gray-500 mb-1">Color</div>
+                            <div class="font-black">{{ product.color }}</div>
+                        </div>
+                        <div class="border-2 border-gray-300 p-3 bg-white">
+                            <div class="text-xs font-bold uppercase text-gray-500 mb-1">Style</div>
+                            <div class="font-black">{{ product.style|title }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="border-l-4 border-red-600 pl-4 mb-8">
+                    <h3 class="font-black uppercase text-sm mb-2">Description</h3>
+                    <p class="text-gray-700 leading-relaxed">{{ product.description or 'Quality frame suitable for all lens types. Durable construction with comfortable fit for daily wear.' }}</p>
+                </div>
+
+                <!-- Lens Selection -->
+                <div class="border-4 border-black p-6 mb-6 bg-white shadow-[6px_6px_0px_0px_rgba(0,0,0,0.1)]">
+                    <h3 class="font-black uppercase text-lg mb-2">1. Select Your Lens Type</h3>
+                    <p class="text-sm text-gray-600 mb-4 font-medium">Choose the perfect lenses for your needs:</p>
+                    
+                    <div class="space-y-3">
+                        {% for lens in lenses %}
+                        <div class="lens-option border-2 border-gray-300 p-4 cursor-pointer hover:border-red-600 hover:bg-red-50 transition group" onclick="selectLens({{ lens.id }}, {{ lens.price }}, '{{ lens.name }}')" data-lens-id="{{ lens.id }}">
+                            <div class="flex justify-between items-center mb-2">
+                                <div class="flex items-center gap-3">
+                                    <div class="w-5 h-5 border-2 border-black rounded-full flex items-center justify-center lens-radio">
+                                        <div class="w-3 h-3 bg-red-600 rounded-full opacity-0 transition"></div>
+                                    </div>
+                                    <span class="font-black uppercase">{{ lens.name }}</span>
+                                </div>
+                                <span class="font-black text-red-600 text-lg">+KES {{ "%.0f"|format(lens.price) }}</span>
+                            </div>
+                            <p class="text-sm text-gray-600 pl-8">{{ lens.description or lens.type|title }} lenses</p>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Price Summary -->
+                <div id="priceSummary" class="border-4 border-black p-6 mb-6 bg-yellow-50 shadow-[6px_6px_0px_0px_rgba(0,0,0,0.1)]" style="display: none;">
+                    <h3 class="font-black uppercase text-lg mb-4 border-b-2 border-black pb-2">Price Summary</h3>
+                    <div class="space-y-2 mb-4">
+                        <div class="flex justify-between font-medium">
+                            <span>Frame</span>
+                            <span class="font-black">KES {{ "%.0f"|format(product.price) }}</span>
+                        </div>
+                        <div class="flex justify-between font-medium text-red-600">
+                            <span id="lensNameLabel">Lens</span>
+                            <span class="font-black" id="lensPriceLabel">KES 0</span>
+                        </div>
+                    </div>
+                    <div class="border-t-2 border-black pt-3 flex justify-between items-center">
+                        <span class="font-black uppercase text-lg">Total</span>
+                        <span class="font-black text-3xl text-red-600" id="totalPrice">KES {{ "%.0f"|format(product.price) }}</span>
+                    </div>
+                </div>
+
+                <!-- Order Button -->
+<div class="mb-6">
+    <a href="#" id="orderBtn" class="block w-full bg-red-600 text-white text-center py-4 font-black uppercase text-lg border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:bg-black hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[3px] hover:translate-y-[3px] transition" onclick="proceedToOrder(event)">
+        Proceed to Order →
+    </a>
+</div>
+
+                <!-- Help Box -->
+                <div class="bg-black text-white p-4 border-4 border-black text-center">
+                    <p class="font-bold text-sm">📞 Need help choosing? Call us: <a href="tel:+254704084499" class="text-yellow-400 hover:underline">+254 704 084 499</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+let selectedLensId = null;
+let selectedLensPrice = 0;
+let selectedLensName = '';
+const framePrice = {{ product.price }};
+const productId = {{ product.id }};
+
+function selectLens(lensId, lensPrice, lensName) {
+    selectedLensId = lensId;
+    selectedLensPrice = lensPrice;
+    selectedLensName = lensName;
+    
+    // Update UI - remove selected from all, add to current
+    document.querySelectorAll('.lens-option').forEach(el => {
+        el.classList.remove('border-red-600', 'bg-red-50');
+        el.classList.add('border-gray-300');
+        el.querySelector('.lens-radio div').classList.add('opacity-0');
+    });
+    
+    const selectedEl = document.querySelector(`[data-lens-id="${lensId}"]`);
+    selectedEl.classList.remove('border-gray-300');
+    selectedEl.classList.add('border-red-600', 'bg-red-50');
+    selectedEl.querySelector('.lens-radio div').classList.remove('opacity-0');
+    
+    // Update price summary
+    document.getElementById('priceSummary').style.display = 'block';
+    document.getElementById('lensNameLabel').textContent = lensName + ' Lenses';
+    document.getElementById('lensPriceLabel').textContent = 'KES ' + lensPrice.toFixed(0);
+    document.getElementById('totalPrice').textContent = 'KES ' + (framePrice + lensPrice).toFixed(0);
+    
+    // Update button URL with lens
+    updateOrderButtonUrl();
+}
+
+function updateOrderButtonUrl() {
+    const btn = document.getElementById('orderBtn');
+    let url = `/order/${productId}`;
+    if (selectedLensId) {
+        url += `?lens_id=${selectedLensId}`;
+    }
+    btn.href = url;
+}
+
+function proceedToOrder(event) {
+    // Allow proceeding even without lens selection
+    updateOrderButtonUrl();
+    // Let the default link behavior work
+}
+
+// Initialize button URL on page load
+document.addEventListener('DOMContentLoaded', function() {
+    updateOrderButtonUrl();
+});
+</script>
+{% endblock %}

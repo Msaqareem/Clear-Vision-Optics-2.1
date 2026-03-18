@@ -1,0 +1,91 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Products - Clear Vision Optics{% endblock %}
+
+{% block content %}
+<div class="py-8 md:py-12">
+    <div class="container mx-auto px-4">
+        
+        <!-- Header -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8 pb-4 border-b-2 border-black">
+            <h1 class="text-2xl md:text-3xl font-black uppercase">Manage Products</h1>
+            <a href="{{ url_for('admin.add_product') }}" class="bg-black text-white px-4 py-2 font-bold uppercase text-sm hover:bg-gray-800 transition">+ Add New Product</a>
+        </div>
+
+        <!-- Products Table -->
+        <div class="border-2 border-black overflow-x-auto">
+            <table class="w-full min-w-[700px]">
+                <thead>
+                    <tr class="bg-gray-100">
+                        <th class="p-3 text-left text-xs font-bold uppercase">Image</th>
+                        <th class="p-3 text-left text-xs font-bold uppercase">Name</th>
+                        <th class="p-3 text-left text-xs font-bold uppercase">Price</th>
+                        <th class="p-3 text-left text-xs font-bold uppercase">Stock</th>
+                        <th class="p-3 text-left text-xs font-bold uppercase">Status</th>
+                        <th class="p-3 text-left text-xs font-bold uppercase">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products.items %}
+                    <tr class="border-b border-gray-200 hover:bg-gray-50">
+                        <td class="p-3">
+                            {% if product.image_filename %}
+                            <img src="{{ url_for('static', filename='uploads/products/' + product.image_filename) }}" class="w-12 h-12 object-cover border border-gray-300">
+                            {% else %}
+                            <div class="w-12 h-12 bg-gray-200 flex items-center justify-center text-xs text-gray-500">No Img</div>
+                            {% endif %}
+                        </td>
+                        <td class="p-3">
+                            <div class="font-bold text-sm">{{ product.name }}</div>
+                            <div class="text-xs text-gray-500">{{ product.style }} | {{ product.color }}</div>
+                        </td>
+                        <td class="p-3 font-bold">KES {{ "%.0f"|format(product.price) }}</td>
+                        <td class="p-3">{{ product.stock }}</td>
+                        <td class="p-3">
+                            {% if product.is_active %}
+                            <span class="bg-green-100 text-green-800 text-xs px-2 py-1 font-bold uppercase">Active</span>
+                            {% else %}
+                            <span class="bg-yellow-100 text-yellow-800 text-xs px-2 py-1 font-bold uppercase">Inactive</span>
+                            {% endif %}
+                        </td>
+                        <td class="p-3">
+                            <div class="flex gap-2">
+                                <a href="{{ url_for('admin.edit_product', id=product.id) }}" class="bg-black text-white px-3 py-1 text-xs font-bold uppercase hover:bg-gray-800 transition">Edit</a>
+                                <form method="POST" action="{{ url_for('admin.delete_product', id=product.id) }}" onsubmit="return confirm('Delete this product?');" class="inline">
+                                    <button type="submit" class="bg-red-600 text-white px-3 py-1 text-xs font-bold uppercase hover:bg-red-700 transition">Delete</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination -->
+        {% if products.pages > 1 %}
+        <div class="flex justify-center gap-2 mt-8 flex-wrap">
+            {% if products.has_prev %}
+            <a href="{{ url_for('admin.products', page=products.prev_num) }}" class="border-2 border-black px-4 py-2 font-bold hover:bg-black hover:text-white transition">← Prev</a>
+            {% endif %}
+            
+            {% for page_num in products.iter_pages() %}
+                {% if page_num %}
+                    {% if page_num == products.page %}
+                    <span class="border-2 border-black bg-black text-white px-4 py-2 font-bold">{{ page_num }}</span>
+                    {% else %}
+                    <a href="{{ url_for('admin.products', page=page_num) }}" class="border-2 border-black px-4 py-2 font-bold hover:bg-black hover:text-white transition">{{ page_num }}</a>
+                    {% endif %}
+                {% else %}
+                <span class="px-2 py-2">...</span>
+                {% endif %}
+            {% endfor %}
+            
+            {% if products.has_next %}
+            <a href="{{ url_for('admin.products', page=products.next_num) }}" class="border-2 border-black px-4 py-2 font-bold hover:bg-black hover:text-white transition">Next →</a>
+            {% endif %}
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+
+{% block title %}Add Product - Clear Vision Optics{% endblock %}
+
+{% block content %}
+<div class="container" style="padding: 2rem 1rem; max-width: 900px; margin: 0 auto;">
+    <h1 style="margin-bottom: 2rem;">Add New Product</h1>
+    
+    <form method="POST" enctype="multipart/form-data">
+        
+        <!-- Basic Info -->
+        <div style="border: 2px solid #000; padding: 1.5rem; margin-bottom: 1.5rem;">
+            <h3 style="margin-bottom: 1rem; text-transform: uppercase; font-size: 1rem;">Basic Information</h3>
+            
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; font-weight: 700; margin-bottom: 0.5rem;">Product Name *</label>
+                <input type="text" name="name" required style="width: 100%; padding: 0.75rem; border: 2px solid #000;">
+            </div>
+            
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; font-weight: 700; margin-bottom: 0.5rem;">Description</label>
+                <textarea name="description" rows="3" style="width: 100%; padding: 0.75rem; border: 2px solid #000;"></textarea>
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div>
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.5rem;">Price (KES) *</label>
+                    <input type="number" name="price" step="0.01" required style="width: 100%; padding: 0.75rem; border: 2px solid #000;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.5rem;">Stock *</label>
+                    <input type="number" name="stock" value="10" required style="width: 100%; padding: 0.75rem; border: 2px solid #000;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Specifications -->
+        <div style="border: 2px solid #000; padding: 1.5rem; margin-bottom: 1.5rem;">
+            <h3 style="margin-bottom: 1rem; text-transform: uppercase; font-size: 1rem;">Specifications</h3>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+
+                <!-- <div>
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.5rem;">Category</label>
+                    <select name="category" style="width: 100%; padding: 0.75rem; border: 2px solid #000;">
+                        <option value="frames">Prescription Frames</option>
+                        <option value="sunglasses">Sunglasses</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.5rem;">Style</label>
+                    <select name="style" style="width: 100%; padding: 0.75rem; border: 2px solid #000;">
+                        <option value="full-rim">Full Rim</option>
+                        <option value="half-rim">Half Rim</option>
+                        <option value="rimless">Rimless</option>
+                    </select>
+                </div> -->
+                
+            </div>
+            
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem;">
+                <div>
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.5rem;">Color</label>
+                    <input type="text" name="color" placeholder="e.g. Black" style="width: 100%; padding: 0.75rem; border: 2px solid #000;">
+                </div>
+                <div>
+                    <label style="display: block; font-weight: 700; margin-bottom: 0.5rem;">Size</label>
+                    <select name="size" style="width: 100%; padding: 0.75rem; border: 2px solid #000;">
+                        <option value="small">Small</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="large">Large</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div>
+                <label style="display: block; font-weight: 700; margin-bottom: 0.5rem;">Material</label>
+                <select name="material" style="width: 100%; padding: 0.75rem; border: 2px solid #000;">
+                    <option value="plastic">Plastic</option>
+                    <option value="metal">Metal</option>
+                    <option value="acetate">Acetate</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Image -->
+        <div style="border: 2px solid #000; padding: 1.5rem; margin-bottom: 1.5rem;">
+            <h3 style="margin-bottom: 1rem; text-transform: uppercase; font-size: 1rem;">Product Image</h3>
+            <input type="file" name="image" accept="image/*" style="width: 100%; padding: 0.75rem; border: 2px dashed #ccc;">
+        </div>
+
+        <!-- Lenses - CHECKBOXES THAT WORK -->
+        <div style="border: 2px solid #000; padding: 1.5rem; margin-bottom: 1.5rem;">
+            <h3 style="margin-bottom: 1rem; text-transform: uppercase; font-size: 1rem;">Compatible Lenses *</h3>
+            <p style="color: #666; margin-bottom: 1rem; font-size: 0.9rem;">Select which lenses can be fitted to this frame:</p>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 0.75rem;">
+                {% for lens in lenses %}
+                <label style="display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem; border: 2px solid #ccc; cursor: pointer;">
+                    <input type="checkbox" name="lenses" value="{{ lens.id }}" checked style="width: 18px; height: 18px;">
+                    <span style="font-size: 0.9rem;">{{ lens.name }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+            <button type="submit" style="background: #000; color: white; border: none; padding: 1rem 2rem; font-weight: 700; text-transform: uppercase; cursor: pointer;">Add Product</button>
+            <a href="{{ url_for('admin.products') }}" style="padding: 1rem 2rem; border: 2px solid #000; text-decoration: none; color: #000; font-weight: 700;">Cancel</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

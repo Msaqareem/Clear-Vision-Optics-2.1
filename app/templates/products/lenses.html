@@ -1,0 +1,265 @@
+{% extends "base.html" %}
+
+{% block title %}Our Lenses - Clear Vision Optics{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<section class="bg-black text-white py-16 md:py-24 text-center border-b-4 border-red-600 relative overflow-hidden">
+    <div class="absolute inset-0 opacity-10" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(255,255,255,.1) 35px, rgba(255,255,255,.1) 70px);"></div>
+    <div class="container mx-auto px-4 relative z-10">
+        <span class="inline-block bg-red-600 text-white px-4 py-2 text-sm font-black uppercase tracking-wider mb-4 border-2 border-white">6 Lens Types</span>
+        <h1 class="text-4xl md:text-6xl font-black uppercase mb-4 drop-shadow-[4px_4px_0px_rgba(220,38,38,1)]">Our Lens Options</h1>
+        <p class="text-gray-300 text-lg md:text-xl max-w-2xl mx-auto font-medium">Advanced lens technology for every need and lifestyle</p>
+    </div>
+</section>
+
+<!-- Lens Types Grid -->
+<section class="py-12 md:py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
+            
+            <!-- Anti-Blue Light -->
+            <div class="border-4 border-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200 overflow-hidden group">
+                <div class="md:flex">
+                    <div class="md:w-2/5 bg-blue-100 border-b-4 md:border-b-0 md:border-r-4 border-black">
+                        <img src="https://images.unsplash.com/photo-1639789975707-965add2cf0e0?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Anti-Blue Light" class="w-full h-48 md:h-full object-cover mix-blend-multiply">
+                    </div>
+                    <div class="md:w-3/5 p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h2 class="text-xl font-black uppercase">Anti-Blue Light</h2>
+                            <span class="bg-red-600 text-white text-xs px-2 py-1 font-black uppercase border-2 border-black">POPULAR</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Specialized coating that filters harmful blue light from digital screens. Perfect for computer users, gamers, and phone addicts.</p>
+                        <div class="mb-4">
+                            <div class="text-xs font-black uppercase mb-2">Features:</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Blue Light Filter</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ UV Protection</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Anti-Glare</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t-4 border-gray-200">
+                            <span class="text-xs font-black uppercase text-gray-500">Additional Cost</span>
+                            <span class="text-3xl font-black text-red-600">+KES 1,500</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photochromatic -->
+            <div class="border-4 border-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200 overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-2/5 bg-purple-100 border-b-4 md:border-b-0 md:border-r-4 border-black">
+                        <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400" alt="Photochromatic" class="w-full h-48 md:h-full object-cover mix-blend-multiply">
+                    </div>
+                    <div class="md:w-3/5 p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h2 class="text-xl font-black uppercase">Photochromatic</h2>
+                            <span class="bg-blue-600 text-white text-xs px-2 py-1 font-black uppercase border-2 border-black">ADAPTIVE</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Lenses that automatically darken in sunlight and clear indoors. One pair for all lighting conditions.</p>
+                        <div class="mb-4">
+                            <div class="text-xs font-black uppercase mb-2">Features:</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Auto-Darken</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ UV Reactive</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ 2-in-1 Use</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t-4 border-gray-200">
+                            <span class="text-xs font-black uppercase text-gray-500">Additional Cost</span>
+                            <span class="text-3xl font-black text-red-600">+KES 2,500</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Photomax -->
+            <div class="border-4 border-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200 overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-2/5 bg-yellow-100 border-b-4 md:border-b-0 md:border-r-4 border-black">
+                        <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=400" alt="Photomax" class="w-full h-48 md:h-full object-cover mix-blend-multiply">
+                    </div>
+                    <div class="md:w-3/5 p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h2 class="text-xl font-black uppercase">Photomax</h2>
+                            <span class="bg-yellow-400 text-black text-xs px-2 py-1 font-black uppercase border-2 border-black">MAXIMUM</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Maximum sun protection with superior UV blocking. Ideal for outdoor workers and drivers.</p>
+                        <div class="mb-4">
+                            <div class="text-xs font-black uppercase mb-2">Features:</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Max UV Block</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Polarized</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Glare Reduction</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t-4 border-gray-200">
+                            <span class="text-xs font-black uppercase text-gray-500">Additional Cost</span>
+                            <span class="text-3xl font-black text-red-600">+KES 3,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thin Lenses -->
+            <div class="border-4 border-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200 overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-2/5 bg-green-100 border-b-4 md:border-b-0 md:border-r-4 border-black">
+                        <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=400" alt="Thin Lenses" class="w-full h-48 md:h-full object-cover mix-blend-multiply">
+                    </div>
+                    <div class="md:w-3/5 p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h2 class="text-xl font-black uppercase">Thin Lenses</h2>
+                            <span class="bg-green-600 text-white text-xs px-2 py-1 font-black uppercase border-2 border-black">LIGHT</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">High-index lenses that are thinner and lighter. Perfect for strong prescriptions and comfort.</p>
+                        <div class="mb-4">
+                            <div class="text-xs font-black uppercase mb-2">Features:</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ 50% Thinner</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Lightweight</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Aesthetic</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t-4 border-gray-200">
+                            <span class="text-xs font-black uppercase text-gray-500">Additional Cost</span>
+                            <span class="text-3xl font-black text-red-600">+KES 2,000</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bifocals -->
+            <div class="border-4 border-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200 overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-2/5 bg-orange-100 border-b-4 md:border-b-0 md:border-r-4 border-black">
+                        <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=400" alt="Bifocals" class="w-full h-48 md:h-full object-cover mix-blend-multiply">
+                    </div>
+                    <div class="md:w-3/5 p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h2 class="text-xl font-black uppercase">Bifocals</h2>
+                            <span class="bg-orange-600 text-white text-xs px-2 py-1 font-black uppercase border-2 border-black">DUAL</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Two prescriptions in one lens - distance vision on top, reading on bottom. No need to switch glasses.</p>
+                        <div class="mb-4">
+                            <div class="text-xs font-black uppercase mb-2">Features:</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Dual Vision</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ No Switching</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Convenient</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t-4 border-gray-200">
+                            <span class="text-xs font-black uppercase text-gray-500">Additional Cost</span>
+                            <span class="text-3xl font-black text-red-600">+KES 2,800</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Standard -->
+            <div class="border-4 border-black bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200 overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-2/5 bg-gray-100 border-b-4 md:border-b-0 md:border-r-4 border-black">
+                        <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=400" alt="Standard" class="w-full h-48 md:h-full object-cover mix-blend-multiply">
+                    </div>
+                    <div class="md:w-3/5 p-6">
+                        <div class="flex justify-between items-start mb-3">
+                            <h2 class="text-xl font-black uppercase">Standard</h2>
+                            <span class="bg-gray-600 text-white text-xs px-2 py-1 font-black uppercase border-2 border-black">BASIC</span>
+                        </div>
+                        <p class="text-gray-600 text-sm mb-4 leading-relaxed">Reliable, affordable standard lenses for everyday use. Quality vision correction without extra features.</p>
+                        <div class="mb-4">
+                            <div class="text-xs font-black uppercase mb-2">Features:</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Durable</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Affordable</span>
+                                <span class="bg-gray-100 border-2 border-black text-xs px-2 py-1 font-bold">✓ Reliable</span>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center pt-4 border-t-4 border-gray-200">
+                            <span class="text-xs font-black uppercase text-gray-500">Additional Cost</span>
+                            <span class="text-3xl font-black text-red-600">+KES 800</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Comparison Table -->
+        <div class="border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+            <div class="bg-black text-white p-4 border-b-4 border-red-600">
+                <h3 class="font-black uppercase text-xl text-center">Quick Comparison Table</h3>
+            </div>
+            <div class="overflow-x-auto">
+                <table class="w-full min-w-[600px]">
+                    <thead>
+                        <tr class="bg-gray-100 border-b-4 border-black">
+                            <th class="p-4 text-left text-xs uppercase tracking-wider font-black">Lens Type</th>
+                            <th class="p-4 text-left text-xs uppercase tracking-wider font-black">Best For</th>
+                            <th class="p-4 text-left text-xs uppercase tracking-wider font-black">Key Benefit</th>
+                            <th class="p-4 text-left text-xs uppercase tracking-wider font-black text-right">Price</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="border-b-2 border-gray-200 hover:bg-red-50 transition">
+                            <td class="p-4 font-black uppercase">Standard</td>
+                            <td class="p-4 text-sm">Basic vision correction</td>
+                            <td class="p-4 text-sm">Affordable, reliable</td>
+                            <td class="p-4 font-black text-red-600 text-right text-lg">+KES 800</td>
+                        </tr>
+                        <tr class="border-b-2 border-gray-200 hover:bg-red-50 transition">
+                            <td class="p-4 font-black uppercase">Anti-Blue Light</td>
+                            <td class="p-4 text-sm">Computer users, gamers</td>
+                            <td class="p-4 text-sm">Reduces digital eye strain</td>
+                            <td class="p-4 font-black text-red-600 text-right text-lg">+KES 1,500</td>
+                        </tr>
+                        <tr class="border-b-2 border-gray-200 hover:bg-red-50 transition">
+                            <td class="p-4 font-black uppercase">Thin Lenses</td>
+                            <td class="p-4 text-sm">Strong prescriptions</td>
+                            <td class="p-4 text-sm">Lightweight, aesthetic</td>
+                            <td class="p-4 font-black text-red-600 text-right text-lg">+KES 2,000</td>
+                        </tr>
+                        <tr class="border-b-2 border-gray-200 hover:bg-red-50 transition">
+                            <td class="p-4 font-black uppercase">Photochromatic</td>
+                            <td class="p-4 text-sm">Indoor/outdoor use</td>
+                            <td class="p-4 text-sm">Auto-adjusts to light</td>
+                            <td class="p-4 font-black text-red-600 text-right text-lg">+KES 2,500</td>
+                        </tr>
+                        <tr class="border-b-2 border-gray-200 hover:bg-red-50 transition">
+                            <td class="p-4 font-black uppercase">Bifocals</td>
+                            <td class="p-4 text-sm">Near & far vision</td>
+                            <td class="p-4 text-sm">Dual focal points</td>
+                            <td class="p-4 font-black text-red-600 text-right text-lg">+KES 2,800</td>
+                        </tr>
+                        <tr class="hover:bg-red-50 transition bg-yellow-50">
+                            <td class="p-4 font-black uppercase">Photomax</td>
+                            <td class="p-4 text-sm">Maximum sun protection</td>
+                            <td class="p-4 text-sm">Superior UV blocking</td>
+                            <td class="p-4 font-black text-red-600 text-right text-lg">+KES 3,000</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <div class="text-center mt-12">
+            <a href="{{ url_for('main.products') }}" class="inline-block bg-black text-white px-10 py-4 font-black uppercase border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[3px] hover:translate-y-[3px] hover:bg-red-600 transition">Browse All Frames →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Help Section -->
+<section class="py-12 md:py-20 bg-red-600 text-white border-y-4 border-black">
+    <div class="container mx-auto px-4 text-center">
+        <h2 class="text-3xl md:text-4xl font-black uppercase mb-4 drop-shadow-[3px_3px_0px_rgba(0,0,0,1)]">Not Sure Which Lens?</h2>
+        <p class="text-lg mb-8 max-w-2xl mx-auto font-medium">Our optometrists can help you choose the perfect lenses for your lifestyle and prescription.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+            <a href="tel:+254704084499" class="bg-white text-black px-8 py-4 font-black uppercase border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[3px] hover:translate-y-[3px] transition">Call for Advice</a>
+            <a href="{{ url_for('main.about') }}" class="bg-black text-white px-8 py-4 font-black uppercase border-4 border-white shadow-[6px_6px_0px_0px_rgba(255,255,255,0.2)] hover:shadow-[3px_3px_0px_0px_rgba(255,255,255,0.2)] hover:translate-x-[3px] hover:translate-y-[3px] transition">Visit Our Store</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

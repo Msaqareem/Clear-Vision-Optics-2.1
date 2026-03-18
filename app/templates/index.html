@@ -1,0 +1,753 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Slider -->
+<section class="relative h-[65vh] md:h-[80vh] min-h-[400px] md:min-h-[400px] pt-24 md:pt-20 overflow-hidden border-b-4 border-black">
+
+    <div class="relative h-full w-full" id="heroSlider">
+
+        <!-- Slide 1 -->
+        <div class="slide absolute inset-0 transition-opacity duration-700 opacity-100"
+        style="background-image: url('https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=1920'); background-size: cover; background-position: center center;">
+
+            <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
+
+            <div class="container mx-auto px-4 h-full flex items-center relative z-10">
+
+                <div class="max-w-xl text-white">
+
+                    <span class="inline-block bg-red-600 text-white px-3 py-1 text-xs font-bold uppercase mb-3 border-2 border-white">
+                        New Collection 2024
+                    </span>
+
+                    <h1 class="text-2xl sm:text-4xl md:text-6xl font-black uppercase leading-tight mb-3">
+                        See Clearly,<br>Live Fully
+                    </h1>
+
+                    <p class="text-sm sm:text-lg md:text-xl mb-5 opacity-90">
+                        Professional eye care meets premium eyewear in Kehancha Town.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+
+                        <a href="{{ url_for('main.products') }}"
+                        class="bg-white text-black px-6 py-3 font-bold uppercase text-center hover:bg-red-600 hover:text-white transition border-2 border-white">
+                            Shop Now
+                        </a>
+
+                        <a href="{{ url_for('main.about') }}"
+                        class="border-2 border-white text-white px-6 py-3 font-bold uppercase text-center hover:bg-white hover:text-black transition">
+                            Our Story
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide absolute inset-0 transition-opacity duration-700 opacity-0"
+        style="background-image: url('https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=1920'); background-size: cover; background-position: center center;">
+
+            <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
+
+            <div class="container mx-auto px-4 h-full flex items-center relative z-10">
+
+                <div class="max-w-xl text-white">
+
+                    <span class="inline-block bg-blue-600 text-white px-3 py-1 text-xs font-bold uppercase mb-3 border-2 border-white">
+                        Anti Blue Light
+                    </span>
+
+                    <h1 class="text-2xl sm:text-4xl md:text-6xl font-black uppercase mb-3">
+                        Protect Your Eyes
+                    </h1>
+
+                    <p class="text-sm sm:text-lg md:text-xl mb-5 opacity-90">
+                        Perfect lenses for phone & computer users.
+                    </p>
+
+                    <a href="{{ url_for('main.lenses_info') }}"
+                    class="bg-white text-black px-6 py-3 font-bold uppercase hover:bg-blue-600 hover:text-white border-2 border-white">
+                        Explore Lenses
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide absolute inset-0 transition-opacity duration-700 opacity-0"
+        style="background-image: url('https://images.unsplash.com/photo-1509695507497-903c140c43b0?w=1920'); background-size: cover; background-position: center center;">
+
+            <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent"></div>
+
+            <div class="container mx-auto px-4 h-full flex items-center relative z-10">
+
+                <div class="max-w-xl text-white">
+
+                    <span class="inline-block bg-green-600 text-white px-3 py-1 text-xs font-bold uppercase mb-3 border-2 border-white">
+                        Same Day Service
+                    </span>
+
+                    <h1 class="text-2xl sm:text-4xl md:text-6xl font-black uppercase mb-3">
+                        Ready in 24 Hours
+                    </h1>
+
+                    <p class="text-sm sm:text-lg md:text-xl mb-5 opacity-90">
+                        Get your prescription glasses fast.
+                    </p>
+
+                    <a href="tel:+254704084499"
+                    class="bg-white text-black px-6 py-3 font-bold uppercase hover:bg-green-600 hover:text-white border-2 border-white">
+                        Call Now
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</section>    
+    <!-- Slider Dots -->
+    <div class="absolute bottom-6 left-1/2 -translate-x-1/2 flex gap-3 z-20 bg-black/50 px-4 py-2 rounded-full border-2 border-white/30">
+        <button onclick="goToSlide(0)" class="w-3 h-3 rounded-full bg-white/50 hover:bg-white transition dot active-dot"></button>
+        <button onclick="goToSlide(1)" class="w-3 h-3 rounded-full bg-white/50 hover:bg-white transition dot"></button>
+        <button onclick="goToSlide(2)" class="w-3 h-3 rounded-full bg-white/50 hover:bg-white transition dot"></button>
+    </div>
+    
+    <!-- Slider Arrows -->
+    <button onclick="prevSlide()" class="absolute left-4 top-1/2 -translate-y-1/2 bg-white text-black w-12 h-12 flex items-center justify-center hover:bg-red-600 hover:text-white transition border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] z-20 hidden md:flex font-bold text-xl">❮</button>
+    <button onclick="nextSlide()" class="absolute right-4 top-1/2 -translate-y-1/2 bg-white text-black w-12 h-12 flex items-center justify-center hover:bg-red-600 hover:text-white transition border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] z-20 hidden md:flex font-bold text-xl">❯</button>
+</section>
+
+<!-- Stats Bar -->
+<section class="bg-black text-white py-8 md:py-12 border-b-4 border-red-600">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+            <div class="relative p-4 border-2 border-white/20 bg-white/5">
+                <div class="text-3xl md:text-5xl font-black text-red-500 mb-1">6+</div>
+                <div class="text-xs md:text-sm font-bold uppercase tracking-wider">Years Experience</div>
+            </div>
+            <div class="relative p-4 border-2 border-white/20 bg-white/5">
+                <div class="text-3xl md:text-5xl font-black text-red-500 mb-1">2000+</div>
+                <div class="text-xs md:text-sm font-bold uppercase tracking-wider">Happy Customers</div>
+            </div>
+            <div class="relative p-4 border-2 border-white/20 bg-white/5">
+                <div class="text-3xl md:text-5xl font-black text-red-500 mb-1">55+</div>
+                <div class="text-xs md:text-sm font-bold uppercase tracking-wider">Frame Styles</div>
+            </div>
+            <div class="relative p-4 border-2 border-white/20 bg-white/5">
+                <div class="text-3xl md:text-5xl font-black text-red-500 mb-1">6</div>
+                <div class="text-xs md:text-sm font-bold uppercase tracking-wider">Lens Types</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+</style>
+<!-- Lens Categories -->
+<section class="py-12 md:py-20 bg-gray-100">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-10 md:mb-16">
+            <span class="inline-block bg-red-600 text-white px-4 py-2 text-sm font-black uppercase tracking-wider mb-4 border-2 border-black">Our Lenses</span>
+            <h2 class="text-3xl md:text-5xl font-black uppercase mb-4">Choose Your Lens</h2>
+            <p class="text-gray-600 max-w-xl mx-auto font-medium">Advanced lens technology for every lifestyle</p>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6">
+            <!-- Anti-Blue Light -->
+            <a href="{{ url_for('main.lenses_info') }}" class="group relative aspect-square overflow-hidden border-4 border-black cursor-pointer bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200">
+                <img src="https://images.unsplash.com/photo-1726626258851-7363d963b345?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Anti-Blue Light" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-4 md:p-6">
+                    <h3 class="text-white font-black text-sm md:text-xl uppercase tracking-wide">Anti-Blue Light</h3>
+                    <p class="text-yellow-400 font-black text-sm md:text-lg">From KES 1,500</p>
+                </div>
+                <div class="absolute top-2 right-2 bg-red-600 text-white text-xs font-bold px-2 py-1 border-2 border-white">POPULAR</div>
+            </a>
+            
+            <!-- Photochromatic -->
+            <a href="{{ url_for('main.lenses_info') }}" class="group relative aspect-square overflow-hidden border-4 border-black cursor-pointer bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200">
+                <img src="https://images.unsplash.com/photo-1511499767150-a48a237f0083?w=400" alt="Photochromatic" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-4 md:p-6">
+                    <h3 class="text-white font-black text-sm md:text-xl uppercase tracking-wide">Photochromatic</h3>
+                    <p class="text-yellow-400 font-black text-sm md:text-lg">From KES 2,500</p>
+                </div>
+            </a>
+            
+            <!-- Photomax -->
+            <a href="{{ url_for('main.lenses_info') }}" class="group relative aspect-square overflow-hidden border-4 border-black cursor-pointer bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200">
+                <img src="https://images.unsplash.com/photo-1508296695146-257a814070b4?w=400" alt="Photomax" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-4 md:p-6">
+                    <h3 class="text-white font-black text-sm md:text-xl uppercase tracking-wide">Photomax</h3>
+                    <p class="text-yellow-400 font-black text-sm md:text-lg">From KES 3,000</p>
+                </div>
+                <div class="absolute top-2 right-2 bg-blue-600 text-white text-xs font-bold px-2 py-1 border-2 border-white">BEST</div>
+            </a>
+            
+            <!-- Thin Lenses -->
+            <a href="{{ url_for('main.lenses_info') }}" class="group relative aspect-square overflow-hidden border-4 border-black cursor-pointer bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200">
+                <img src="https://images.unsplash.com/photo-1574258495973-f010dfbb5371?w=400" alt="Thin Lenses" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-4 md:p-6">
+                    <h3 class="text-white font-black text-sm md:text-xl uppercase tracking-wide">Thin Lenses</h3>
+                    <p class="text-yellow-400 font-black text-sm md:text-lg">From KES 2,000</p>
+                </div>
+            </a>
+            
+            <!-- Bifocals -->
+            <a href="{{ url_for('main.lenses_info') }}" class="group relative aspect-square overflow-hidden border-4 border-black cursor-pointer bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200">
+                <img src="https://images.unsplash.com/photo-1591076482161-42ce6da69f67?w=400" alt="Bifocals" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-4 md:p-6">
+                    <h3 class="text-white font-black text-sm md:text-xl uppercase tracking-wide">Bifocals</h3>
+                    <p class="text-yellow-400 font-black text-sm md:text-lg">From KES 2,800</p>
+                </div>
+            </a>
+            
+            <!-- Standard -->
+            <a href="{{ url_for('main.lenses_info') }}" class="group relative aspect-square overflow-hidden border-4 border-black cursor-pointer bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px] transition-all duration-200">
+                <img src="https://images.unsplash.com/photo-1473496169904-658ba7c44d8a?w=400" alt="Standard" class="w-full h-full object-cover transition duration-500 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent flex flex-col justify-end p-4 md:p-6">
+                    <h3 class="text-white font-black text-sm md:text-xl uppercase tracking-wide">Standard</h3>
+                    <p class="text-yellow-400 font-black text-sm md:text-lg">From KES 800</p>
+                </div>
+                <div class="absolute top-2 right-2 bg-green-600 text-white text-xs font-bold px-2 py-1 border-2 border-white">DEAL</div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Featured Products -->
+<section class="py-12 md:py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-10 md:mb-16">
+            <span class="inline-block bg-red-600 text-white px-4 py-2 text-sm font-black uppercase tracking-wider mb-4 border-2 border-black">Trending Now</span>
+            <h2 class="text-3xl md:text-5xl font-black uppercase mb-4">Best Sellers</h2>
+            <p class="text-gray-600 max-w-xl mx-auto font-medium">Customer favorites this month</p>
+        </div>
+        
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+            {% for product in products[:8] %}
+            <a href="{{ url_for('main.product_detail', id=product.id) }}" class="group border-4 border-black bg-white shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[3px] hover:translate-y-[3px] transition-all duration-200">
+                <div class="aspect-square bg-gray-100 flex items-center justify-center p-4 overflow-hidden border-b-4 border-black">
+                    {% if product.image_filename %}
+                    <img src="{{ url_for('static', filename='uploads/products/' + product.image_filename) }}" alt="{{ product.name }}" class="w-4/5 h-4/5 object-contain group-hover:scale-110 transition duration-300">
+                    {% else %}
+                    <img src="https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400" alt="{{ product.name }}" class="w-4/5 h-4/5 object-contain group-hover:scale-110 transition duration-300">
+                    {% endif %}
+                </div>
+                <div class="p-4">
+                    <h3 class="font-black text-sm md:text-base mb-1 line-clamp-2 uppercase">{{ product.name }}</h3>
+                    <p class="text-gray-500 text-xs md:text-sm mb-2 font-medium">{{ product.style }} • {{ product.color }}</p>
+                    <div class="flex justify-between items-center border-t-2 border-gray-200 pt-2">
+                        <span class="font-black text-lg text-red-600">KES {{ "%.0f"|format(product.price) }}</span>
+                        <span class="bg-black text-white text-xs px-2 py-1 font-bold border-2 border-black">+LENS</span>
+                    </div>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+        
+        <div class="text-center mt-10">
+            <a href="{{ url_for('main.products') }}" class="inline-block border-4 border-black px-10 py-4 font-black uppercase hover:bg-black hover:text-white transition shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[3px] hover:translate-y-[3px] bg-white text-black">View All Products →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Special Offer Banner -->
+<section class="py-16 md:py-24 bg-red-600 text-white text-center relative overflow-hidden border-y-4 border-black">
+    <div class="absolute inset-0 opacity-20" style="background-image: repeating-linear-gradient(45deg, transparent, transparent 35px, rgba(0,0,0,.1) 35px, rgba(0,0,0,.1) 70px);"></div>
+    <div class="absolute top-0 left-0 w-20 h-20 border-r-4 border-b-4 border-black bg-yellow-400"></div>
+    <div class="absolute bottom-0 right-0 w-20 h-20 border-l-4 border-t-4 border-black bg-yellow-400"></div>
+    
+    <div class="container mx-auto px-4 relative z-10">
+        <span class="inline-block bg-yellow-400 text-black px-4 py-2 text-sm font-black uppercase tracking-wider mb-4 border-2 border-black">Limited Time</span>
+        <h2 class="text-4xl md:text-6xl font-black uppercase mb-4 drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]">Buy 1 Get 1 Free</h2>
+        <p class="text-lg md:text-xl mb-8 font-bold max-w-2xl mx-auto">On all Anti-Blue Light lenses this week. Protect your eyes from digital strain.</p>
+        <a href="{{ url_for('main.lenses_info') }}" class="inline-block bg-white text-black px-10 py-4 font-black uppercase hover:bg-yellow-400 transition border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[4px] hover:translate-y-[4px]">Claim Offer Now</a>
+    </div>
+</section>
+
+<!-- Trust Badges -->
+<section class="py-12 md:py-16 bg-gray-100 border-y-4 border-black">
+    <div class="container mx-auto px-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 text-center">
+            <div class="p-6 bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                <div class="text-5xl mb-3">⚡</div>
+                <h3 class="font-black uppercase text-sm mb-1">Same Day Ready</h3>
+                <p class="text-gray-600 text-sm font-medium">Pick up in 24 hours</p>
+            </div>
+            <div class="p-6 bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                <div class="text-5xl mb-3">🏆</div>
+                <h3 class="font-black uppercase text-sm mb-1">Quality Guaranteed</h3>
+                <p class="text-gray-600 text-sm font-medium">Premium frames & lenses</p>
+            </div>
+            <div class="p-6 bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                <div class="text-5xl mb-3">👁️</div>
+                <h3 class="font-black uppercase text-sm mb-1">Free Eye Test</h3>
+                <p class="text-gray-600 text-sm font-medium">With every purchase</p>
+            </div>
+            <div class="p-6 bg-white border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)]">
+                <div class="text-5xl mb-3">💰</div>
+                <h3 class="font-black uppercase text-sm mb-1">Best Prices</h3>
+                <p class="text-gray-600 text-sm font-medium">Affordable eyewear</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Slider Section -->
+<section class="py-12 md:py-20 bg-white overflow-hidden">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-10 md:mb-16">
+            <span class="inline-block bg-red-600 text-white px-4 py-2 text-sm font-black uppercase tracking-wider mb-4 border-2 border-black">Customer Reviews</span>
+            <h2 class="text-3xl md:text-5xl font-black uppercase mb-4">Happy Customers</h2>
+            <p class="text-gray-600 max-w-xl mx-auto font-medium">Real experiences from our community in Migori County</p>
+        </div>
+        
+        <!-- Testimonials Slider Container -->
+        <div class="relative max-w-6xl mx-auto">
+            <!-- Slider Track -->
+            <div class="overflow-hidden border-4 border-black bg-gray-50 shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                <div class="flex transition-transform duration-500 ease-out" id="testimonialTrack">
+                    
+                    <!-- Review 1 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <div class="text-red-600 text-6xl absolute top-4 right-4 opacity-20 font-serif leading-none">"</div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"Got my glasses same day! The anti-blue light lenses really help with my phone usage. Great service at Kehancha store."</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">John Ochieng</div>
+                                <div class="text-red-600 text-sm font-bold">Kehancha Town</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 2 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"Professional eye testing and friendly staff. The photochromatic lenses are perfect for my outdoor work. Highly recommended!"</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">Grace Akinyi</div>
+                                <div class="text-red-600 text-sm font-bold">Migori County</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 3 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"Affordable prices and quality frames. My bifocals work perfectly for reading and driving. Asante sana Clear Vision!"</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">Peter Wekesa</div>
+                                <div class="text-red-600 text-sm font-bold">Suna West</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 4 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"Best optical shop in the region. Quick service and they helped me choose the right frames for my face shape."</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">Mary Atieno</div>
+                                <div class="text-red-600 text-sm font-bold">Kuria East</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 5 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"The thin lenses are so light and comfortable. I forget I'm wearing glasses! Highly recommend Clear Vision Optics."</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">James Otieno</div>
+                                <div class="text-red-600 text-sm font-bold">Rongo</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 6 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"Photomax lenses saved my eyes during harvest season. No more squinting in the sun. Great value for money!"</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">Alice Chebet</div>
+                                <div class="text-red-600 text-sm font-bold">Awendo</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 7 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"Standard lenses at such a good price. The quality is amazing compared to what I paid. Will definitely come back!"</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">Michael Kipchirchir</div>
+                                <div class="text-red-600 text-sm font-bold">Suna West</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 8 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"The staff explained all the lens options clearly. No pressure, just good advice. Love my new glasses!"</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">Faith Wanjiru</div>
+                                <div class="text-red-600 text-sm font-bold">Migori Town</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 9 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"Finally found an optical shop that understands customer service. My kids love their new frames. Asante!"</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">Sarah Njeri</div>
+                                <div class="text-red-600 text-sm font-bold">Kehancha Town</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 10 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"Been wearing glasses for 20 years. Clear Vision gave me the best prescription I've ever had. Very thorough eye exam."</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">Robert Omondi</div>
+                                <div class="text-red-600 text-sm font-bold">Uriri</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 11 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"The repair service is excellent too! Fixed my broken frames in 30 minutes. Now I have a backup pair."</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">Dennis Mwangi</div>
+                                <div class="text-red-600 text-sm font-bold">Nyatike</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Review 12 -->
+                    <div class="w-full md:w-1/2 lg:w-1/3 flex-shrink-0 p-6">
+                        <div class="bg-white border-2 border-black p-6 h-full shadow-[4px_4px_0px_0px_rgba(0,0,0,0.1)]">
+                            <div class="flex items-center gap-1 mb-4">
+                                <span class="text-yellow-400 text-xl">★★★★★</span>
+                            </div>
+                            <p class="text-gray-800 mb-6 font-medium leading-relaxed">"Sunglasses selection is amazing! Got polarized ones for driving. Much safer on the road now."</p>
+                            <div class="border-t-2 border-gray-200 pt-4">
+                                <div class="font-black uppercase text-sm text-black">Cynthia Achieng</div>
+                                <div class="text-red-600 text-sm font-bold">Migori Town</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+            
+            <!-- Navigation Arrows -->
+            <button onclick="moveTestimonial(-1)" class="absolute -left-4 md:-left-6 top-1/2 -translate-y-1/2 bg-white border-4 border-black w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:bg-red-600 hover:text-white transition shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] z-10 font-black text-xl">❮</button>
+            <button onclick="moveTestimonial(1)" class="absolute -right-4 md:-right-6 top-1/2 -translate-y-1/2 bg-white border-4 border-black w-12 h-12 md:w-14 md:h-14 flex items-center justify-center hover:bg-red-600 hover:text-white transition shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[2px] hover:translate-y-[2px] z-10 font-black text-xl">❯</button>
+            
+            <!-- Dots Navigation -->
+            <div class="flex justify-center gap-2 mt-6" id="testimonialDots">
+                <!-- Dots generated by JS -->
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Brands Section -->
+<section class="py-12 md:py-16 bg-gray-100 border-y-4 border-black">
+    <div class="container mx-auto px-4">
+        <div class="text-center mb-8">
+            <h3 class="text-xl md:text-2xl font-black uppercase">Trusted Brands We Carry</h3>
+        </div>
+        <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60">
+            <div class="text-2xl md:text-3xl font-black uppercase tracking-tighter">Ray-Ban</div>
+            <div class="text-2xl md:text-3xl font-black uppercase tracking-tighter">Oakley</div>
+            <div class="text-2xl md:text-3xl font-black uppercase tracking-tighter">Maybach</div>
+            <div class="text-2xl md:text-3xl font-black uppercase tracking-tighter">Chunky glasses</div>
+            <div class="text-2xl md:text-3xl font-black uppercase tracking-tighter">Ray-Ban</div>
+            <div class="text-2xl md:text-3xl font-black uppercase tracking-tighter">Titanium IP</div>
+        </div>
+    </div>
+</section>
+
+<!-- Location/Visit Us Section -->
+<section class="py-12 md:py-20 bg-white">
+    <div class="container mx-auto px-4">
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div>
+                <span class="inline-block bg-red-600 text-white px-4 py-2 text-sm font-black uppercase tracking-wider mb-4 border-2 border-black">Visit Our Store</span>
+                <h2 class="text-3xl md:text-5xl font-black uppercase mb-6">Come See Us in Kehancha</h2>
+                <p class="text-gray-700 mb-6 font-medium text-lg">Located next to KCB Bank in Kehancha Town, Migori County. We've been serving the community since 2018 with professional eye care and quality eyewear.</p>
+                
+                <div class="space-y-4 mb-8">
+                    <div class="flex items-start gap-4 p-4 bg-gray-50 border-2 border-black">
+                        <div class="text-2xl">📍</div>
+                        <div>
+                            <div class="font-black uppercase">Address</div>
+                            <div class="text-gray-700">Next to KCB Bank, Kehancha Town, Migori County, Kenya</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-gray-50 border-2 border-black">
+                        <div class="text-2xl">📞</div>
+                        <div>
+                            <div class="font-black uppercase">Phone</div>
+                            <div class="text-gray-700">+254 704 084 499 / +254 725 884 252</div>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4 p-4 bg-gray-50 border-2 border-black">
+                        <div class="text-2xl">🕐</div>
+                        <div>
+                            <div class="font-black uppercase">Working Hours</div>
+                            <div class="text-gray-700">Mon-Sat: 8:00 AM - 6:00 PM</div>
+                            <div class="text-gray-700">Sunday: 10:00 AM - 4:00 PM</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <a href="{{ url_for('main.about') }}" class="inline-block bg-black text-white px-8 py-4 font-black uppercase hover:bg-red-600 transition border-4 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] hover:translate-x-[3px] hover:translate-y-[3px]">Get Directions</a>
+            </div>
+            <div class="relative">
+                <div class="border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] bg-gray-200 aspect-square md:aspect-auto md:h-[500px] flex items-center justify-center">
+                    <img src="https://images.unsplash.com/flagged/photo-1556279903-2b53bce7a258?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Store Location" class="w-full h-full object-cover">
+                </div>
+                <div class="absolute -bottom-4 -right-4 bg-yellow-400 border-4 border-black p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <div class="font-black text-2xl">6+</div>
+                    <div class="text-sm font-bold uppercase">Years Serving You</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter -->
+<section class="py-12 md:py-20 bg-black text-white text-center border-t-4 border-red-600">
+    <div class="container mx-auto px-4">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-2xl md:text-4xl font-black uppercase mb-4">Stay Updated</h2>
+            <p class="mb-6 md:mb-8 text-gray-300 font-medium">Get exclusive offers and eye care tips delivered to your inbox.</p>
+            <form class="flex flex-col sm:flex-row gap-3" onsubmit="event.preventDefault(); alert('Thank you for subscribing!');">
+                <input type="email" placeholder="Enter your email" required class="flex-1 px-4 py-4 text-black focus:outline-none focus:ring-4 focus:ring-red-600 border-4 border-white font-bold">
+                <button type="submit" class="bg-red-600 text-white px-8 py-4 font-black uppercase hover:bg-white hover:text-black transition border-4 border-white shadow-[6px_6px_0px_0px_rgba(255,255,255,0.2)]">Subscribe</button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<script>
+// Hero Slider
+let currentSlideIndex = 0;
+const slides = document.querySelectorAll('.slide');
+const dots = document.querySelectorAll('.dot');
+let slideInterval;
+
+function showSlide(index) {
+    slides.forEach((slide, i) => {
+        slide.style.opacity = i === index ? '1' : '0';
+    });
+    dots.forEach((dot, i) => {
+        if (i === index) {
+            dot.classList.add('bg-white', 'scale-125');
+            dot.classList.remove('bg-white/50');
+        } else {
+            dot.classList.remove('bg-white', 'scale-125');
+            dot.classList.add('bg-white/50');
+        }
+    });
+    currentSlideIndex = index;
+}
+
+function goToSlide(index) {
+    clearInterval(slideInterval);
+    showSlide(index);
+    startSlideShow();
+}
+
+function nextSlide() {
+    showSlide((currentSlideIndex + 1) % slides.length);
+}
+
+function prevSlide() {
+    showSlide((currentSlideIndex - 1 + slides.length) % slides.length);
+}
+
+function startSlideShow() {
+    slideInterval = setInterval(nextSlide, 5000);
+}
+
+startSlideShow();
+
+// Touch support for hero
+let touchStartX = 0;
+document.getElementById('heroSlider').addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+});
+
+document.getElementById('heroSlider').addEventListener('touchend', e => {
+    const touchEndX = e.changedTouches[0].screenX;
+    if (touchEndX < touchStartX - 50) {
+        clearInterval(slideInterval);
+        nextSlide();
+        startSlideShow();
+    } else if (touchEndX > touchStartX + 50) {
+        clearInterval(slideInterval);
+        prevSlide();
+        startSlideShow();
+    }
+});
+
+// Testimonials Slider
+let testimonialIndex = 0;
+const track = document.getElementById('testimonialTrack');
+const testimonialCards = track.children;
+let cardsPerView = 3;
+let testimonialInterval;
+
+function updateCardsPerView() {
+    if (window.innerWidth < 768) {
+        cardsPerView = 1;
+    } else if (window.innerWidth < 1024) {
+        cardsPerView = 2;
+    } else {
+        cardsPerView = 3;
+    }
+    updateTestimonialSlider();
+}
+
+function updateTestimonialSlider() {
+    const cardWidth = 100 / cardsPerView;
+    track.style.transform = `translateX(-${testimonialIndex * cardWidth}%)`;
+    updateTestimonialDots();
+}
+
+function moveTestimonial(direction) {
+    clearInterval(testimonialInterval);
+    const maxIndex = testimonialCards.length - cardsPerView;
+    
+    testimonialIndex += direction;
+    
+    if (testimonialIndex < 0) {
+        testimonialIndex = maxIndex;
+    } else if (testimonialIndex > maxIndex) {
+        testimonialIndex = 0;
+    }
+    
+    updateTestimonialSlider();
+    startTestimonialAutoPlay();
+}
+
+function createTestimonialDots() {
+    const dotsContainer = document.getElementById('testimonialDots');
+    dotsContainer.innerHTML = '';
+    const maxIndex = testimonialCards.length - cardsPerView + 1;
+    
+    for (let i = 0; i < maxIndex; i++) {
+        const dot = document.createElement('button');
+        dot.className = `w-3 h-3 border-2 border-black transition-all duration-300 ${i === 0 ? 'bg-red-600 scale-125' : 'bg-white hover:bg-gray-200'}`;
+        dot.onclick = () => {
+            clearInterval(testimonialInterval);
+            testimonialIndex = i;
+            updateTestimonialSlider();
+            startTestimonialAutoPlay();
+        };
+        dotsContainer.appendChild(dot);
+    }
+}
+
+function updateTestimonialDots() {
+    const dots = document.getElementById('testimonialDots').children;
+    for (let i = 0; i < dots.length; i++) {
+        if (i === testimonialIndex) {
+            dots[i].classList.add('bg-red-600', 'scale-125');
+            dots[i].classList.remove('bg-white', 'hover:bg-gray-200');
+        } else {
+            dots[i].classList.remove('bg-red-600', 'scale-125');
+            dots[i].classList.add('bg-white', 'hover:bg-gray-200');
+        }
+    }
+}
+
+function startTestimonialAutoPlay() {
+    testimonialInterval = setInterval(() => {
+        const maxIndex = testimonialCards.length - cardsPerView;
+        if (testimonialIndex >= maxIndex) {
+            testimonialIndex = 0;
+        } else {
+            testimonialIndex++;
+        }
+        updateTestimonialSlider();
+    }, 4000);
+}
+
+// Initialize testimonials
+updateCardsPerView();
+createTestimonialDots();
+startTestimonialAutoPlay();
+
+// Handle resize
+window.addEventListener('resize', () => {
+    updateCardsPerView();
+    createTestimonialDots();
+});
+
+// Pause on hover
+document.querySelector('#testimonialTrack').parentElement.addEventListener('mouseenter', () => {
+    clearInterval(testimonialInterval);
+});
+
+document.querySelector('#testimonialTrack').parentElement.addEventListener('mouseleave', () => {
+    startTestimonialAutoPlay();
+});
+</script>
+{% endblock %}
